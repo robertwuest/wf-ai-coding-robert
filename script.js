@@ -75,8 +75,11 @@ const todoInput = document.getElementById("todoInput");
 const todoMessage = document.getElementById("todoMessage");
 const todoList = document.getElementById("todoList");
 
+let speicherFuerSelbsttests = null;
+
 function saveTodos() {
-  localStorage.setItem("calendarTodos", JSON.stringify(todos));
+  const speicher = speicherFuerSelbsttests || localStorage;
+  speicher.setItem("calendarTodos", JSON.stringify(todos));
 }
 
 // Rebuild the month grid. direction: "next", "previous" or empty (no animation)
@@ -266,7 +269,7 @@ function withRestoredCalendar(testFunction) {
 // Testdaten und sichtbare Eingaben werden nach jedem Pendenzen-Test zurückgesetzt.
 function withTemporaryTodos(testFunction) {
   const previousTodos = todos;
-  const storedTodosString = localStorage.getItem("calendarTodos");
+  const vorherigerTestspeicher = speicherFuerSelbsttests;
   const previousYear = shownYear;
   const previousMonth = shownMonth;
   const previousSelectedDate = selectedDate;
@@ -275,6 +278,11 @@ function withTemporaryTodos(testFunction) {
   const previousFocus = document.activeElement;
 
   try {
+    let gespeichertePendenzen = null;
+    speicherFuerSelbsttests = {
+      getItem: function () { return gespeichertePendenzen; },
+      setItem: function (schluessel, wert) { gespeichertePendenzen = wert; }
+    };
     todos = {};
     shownYear = 2026;
     shownMonth = 2;
@@ -284,11 +292,7 @@ function withTemporaryTodos(testFunction) {
     testFunction();
   } finally {
     todos = previousTodos;
-    if (storedTodosString === null) {
-      localStorage.removeItem("calendarTodos");
-    } else {
-      localStorage.setItem("calendarTodos", storedTodosString);
-    }
+    speicherFuerSelbsttests = vorherigerTestspeicher;
     shownYear = previousYear;
     shownMonth = previousMonth;
     selectedDate = previousSelectedDate;
@@ -395,7 +399,7 @@ runSelfTest("#6 Pendenz hinzufügen und speichern", function () {
     assertCondition(todoList.textContent.includes("Testpendenz") &&
       todos[selectedDate][0].text === "Testpendenz",
       "Die Pendenz wird nicht angezeigt oder nicht getrimmt.");
-    assertCondition(JSON.parse(localStorage.getItem("calendarTodos"))[selectedDate][0].text === "Testpendenz",
+    assertCondition(JSON.parse(speicherFuerSelbsttests.getItem("calendarTodos"))[selectedDate][0].text === "Testpendenz",
       "Die Pendenz wird nicht im Browserspeicher gespeichert.");
   });
 });
@@ -409,7 +413,7 @@ runSelfTest("#7 Erledigt-Status speichern", function () {
     checkbox.checked = true;
     checkbox.dispatchEvent(new Event("change"));
 
-    const storedTodos = JSON.parse(localStorage.getItem("calendarTodos"));
+    const storedTodos = JSON.parse(speicherFuerSelbsttests.getItem("calendarTodos"));
     assertCondition(todos[selectedDate][0].done === true &&
       storedTodos[selectedDate][0].done === true,
       "Der Erledigt-Status wird nicht gespeichert.");
@@ -424,7 +428,7 @@ runSelfTest("#8 Letzte Pendenz löschen", function () {
     showTodos();
     todoList.querySelector("button").click();
 
-    const storedTodos = JSON.parse(localStorage.getItem("calendarTodos"));
+    const storedTodos = JSON.parse(speicherFuerSelbsttests.getItem("calendarTodos"));
     const dayFourteen = Array.from(daysElement.querySelectorAll(".day")).find(function (cell) {
       return cell.textContent === "14";
     });
