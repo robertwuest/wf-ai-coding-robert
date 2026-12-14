@@ -30,43 +30,43 @@ button:hover {
   background-color: #e6c000;
 }
 
-/* Kalendermodul */
-#kalender {
+/* Calendar module */
+#calendar {
   margin-top: 32px;
 }
 
-.kalender-kopf {
+.calendar-header {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
 }
 
-#monatsName {
+#monthName {
   flex: 1;
   font-weight: bold;
   text-align: center;
 }
 
-#jahrEingabe {
+#yearInput {
   width: 80px;
   font-size: 1rem;
   padding: 6px;
 }
 
-.kalender-raster {
+.calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 4px;
 }
 
-#wochentage div {
+#weekdays div {
   text-align: center;
   font-weight: bold;
   font-size: 0.85rem;
 }
 
-.tag {
+.day {
   background-color: #ffffff;
   border: 1px solid #ddd;
   padding: 10px 0;
@@ -75,19 +75,19 @@ button:hover {
   position: relative;
 }
 
-.tag:hover {
+.day:hover {
   background-color: #fff3a8;
 }
 
-.tag.heute {
+.day.today {
   border: 2px solid #1a1a1a;
 }
 
-.tag.gewaehlt {
+.day.selected {
   background-color: #ffd500;
 }
 
-.tag.hat-pendenzen::after {
+.day.has-todos::after {
   content: "";
   position: absolute;
   bottom: 3px;
@@ -99,26 +99,26 @@ button:hover {
   background-color: #d00000;
 }
 
-/* Animation beim Monatswechsel */
-.von-rechts {
-  animation: reinVonRechts 0.3s ease;
+/* Animation when changing month */
+.from-right {
+  animation: slideInFromRight 0.3s ease;
 }
 
-.von-links {
-  animation: reinVonLinks 0.3s ease;
+.from-left {
+  animation: slideInFromLeft 0.3s ease;
 }
 
-@keyframes reinVonRechts {
+@keyframes slideInFromRight {
   from { opacity: 0; transform: translateX(40px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes reinVonLinks {
+@keyframes slideInFromLeft {
   from { opacity: 0; transform: translateX(-40px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
-#pendenzenListe li.erledigt span {
+#todoList li.done span {
   text-decoration: line-through;
   color: #777;
 }
