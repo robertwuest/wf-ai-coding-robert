@@ -29,6 +29,29 @@
 }
 ```
 
+## Kalendermodul
+Monatsansicht (Mo–So, gregorianischer Kalender), Jahr per Zahlenfeld einstellbar,
+Monatswechsel mit Pfeilbuttons (animiert, ohne Reload). Ein Tag kann gewählt werden,
+dazu lassen sich Pendenzen erfassen (gespeichert in localStorage, Schlüssel `kalenderPendenzen`).
+Schaltjahr: durch 4 teilbar, aber nicht durch 100 – ausser durch 400 (Februar = 29 Tage).
+Ein integrierter Testfall («Datum prüfen») prüft ein beliebiges Datum.
+
+```
+// Objekt: Pendenzen · Zweck: Aufgaben pro Tag; Schlüssel = Datum "JJJJ-MM-TT"
+{
+  "2026-12-14": [
+    { text: "Zahnarzt anrufen", erledigt: false }
+  ]
+}
+
+// Zustand des Kalenders
+{
+  angezeigtesJahr: 2026,
+  angezeigterMonat: 11,        // 0 = Januar ... 11 = Dezember
+  gewaehltesDatum: "2026-12-14" // oder null
+}
+```
+
 ## Datenkarte
 | Frage | Meine App |
 | --- | --- |

@@ -14,6 +14,33 @@
 
     <button id="knopf">Klick mich</button>
     <p id="ausgabe">Noch nicht geklickt.</p>
+
+    <!-- Kalendermodul -->
+    <section id="kalender">
+      <h2>Kalender</h2>
+      <div class="kalender-kopf">
+        <button id="monatZurueck" aria-label="Vorheriger Monat">&#9664;</button>
+        <span id="monatsName"></span>
+        <input id="jahrEingabe" type="number" min="1000" max="9999" aria-label="Jahr">
+        <button id="monatVor" aria-label="Nächster Monat">&#9654;</button>
+      </div>
+      <div id="wochentage" class="kalender-raster"></div>
+      <div id="tage" class="kalender-raster"></div>
+
+      <div id="pendenzenBereich" hidden>
+        <h3 id="pendenzenTitel"></h3>
+        <form id="pendenzenFormular">
+          <input id="pendenzenText" type="text" placeholder="Neue Pendenz" required>
+          <button type="submit">Hinzufügen</button>
+        </form>
+        <ul id="pendenzenListe"></ul>
+      </div>
+
+      <h3>Datum prüfen (Testfall)</h3>
+      <input id="testDatum" type="date" value="2024-02-29">
+      <button id="testKnopf">Prüfen</button>
+      <p id="testAusgabe"></p>
+    </section>
   </main>
 
   <script src="script.js"></script>

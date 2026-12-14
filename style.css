@@ -29,3 +29,96 @@ button {
 button:hover {
   background-color: #e6c000;
 }
+
+/* Kalendermodul */
+#kalender {
+  margin-top: 32px;
+}
+
+.kalender-kopf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#monatsName {
+  flex: 1;
+  font-weight: bold;
+  text-align: center;
+}
+
+#jahrEingabe {
+  width: 80px;
+  font-size: 1rem;
+  padding: 6px;
+}
+
+.kalender-raster {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+#wochentage div {
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.tag {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  padding: 10px 0;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.tag:hover {
+  background-color: #fff3a8;
+}
+
+.tag.heute {
+  border: 2px solid #1a1a1a;
+}
+
+.tag.gewaehlt {
+  background-color: #ffd500;
+}
+
+.tag.hat-pendenzen::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background-color: #d00000;
+}
+
+/* Animation beim Monatswechsel */
+.von-rechts {
+  animation: reinVonRechts 0.3s ease;
+}
+
+.von-links {
+  animation: reinVonLinks 0.3s ease;
+}
+
+@keyframes reinVonRechts {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes reinVonLinks {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+#pendenzenListe li.erledigt span {
+  text-decoration: line-through;
+  color: #777;
+}
