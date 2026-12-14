@@ -29,3 +29,96 @@ button {
 button:hover {
   background-color: #e6c000;
 }
+
+/* Calendar module */
+#calendar {
+  margin-top: 32px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#monthName {
+  flex: 1;
+  font-weight: bold;
+  text-align: center;
+}
+
+#yearInput {
+  width: 80px;
+  font-size: 1rem;
+  padding: 6px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+#weekdays div {
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.day {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  padding: 10px 0;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.day:hover {
+  background-color: #fff3a8;
+}
+
+.day.today {
+  border: 2px solid #1a1a1a;
+}
+
+.day.selected {
+  background-color: #ffd500;
+}
+
+.day.has-todos::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background-color: #d00000;
+}
+
+/* Animation when changing month */
+.from-right {
+  animation: slideInFromRight 0.3s ease;
+}
+
+.from-left {
+  animation: slideInFromLeft 0.3s ease;
+}
+
+@keyframes slideInFromRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInFromLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+#todoList li.done span {
+  text-decoration: line-through;
+  color: #777;
+}
